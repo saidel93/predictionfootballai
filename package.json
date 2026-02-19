@@ -1,0 +1,21 @@
+{
+  "name": "smart-football-predictions",
+  "version": "1.0.0",
+  "description": "SmartFootballPredictions.com — AI football predictions for 15+ leagues",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build step required — static HTML site'"
+  },
+  "notes": {
+    "https": "All API calls use Node's built-in https module — no axios, no node-fetch needed",
+    "mongodb": "^6.3.0 is the minimum version compatible with Node 18 and MongoDB Atlas",
+    "functions": "Netlify Functions use Node 18 (set in netlify.toml [build.environment])"
+  }
+}

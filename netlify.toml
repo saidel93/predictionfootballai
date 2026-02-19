@@ -1,0 +1,66 @@
+# ================================================================
+# netlify.toml — SmartFootballPredictions.com
+# ================================================================
+# Place this file in the ROOT of your GitHub repository.
+# Netlify reads it automatically on every deploy.
+# ================================================================
+
+[build]
+  # No React build step — pure static HTML
+  # "npm install" installs the mongodb driver for Functions
+  command   = "npm install"
+
+  # index.html is in the root, so publish = "."
+  publish   = "."
+
+  # Where Netlify Functions live
+  functions = "netlify/functions"
+
+# ── Node 18 for all Functions ──────────────────────────────────
+[build.environment]
+  NODE_VERSION = "18"
+
+# ── Functions config ────────────────────────────────────────────
+[functions]
+  # Increase timeout to 26 s for fetchFixtures (fetches 15 leagues)
+  # Free plan max is 10 s; Netlify Pro allows up to 26 s
+  # On free plan, fetchFixtures may need to be split or throttled
+  node_bundler = "nft"  # Native File Tracer — correct for CommonJS
+
+# ── SPA routing ────────────────────────────────────────────────
+# Required: when user navigates directly to /predictions/some-slug
+# Netlify must serve index.html (not 404), and JS handles routing.
+#
+# IMPORTANT: The functions rule MUST come BEFORE the SPA catch-all.
+# Netlify applies redirects in ORDER — the first match wins.
+[[redirects]]
+  from   = "/.netlify/functions/*"
+  to     = "/.netlify/functions/:splat"
+  status = 200
+
+[[redirects]]
+  from   = "/sitemap.xml"
+  to     = "/.netlify/functions/getSitemap"
+  status = 200
+
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# ── Security headers ────────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+    Permissions-Policy     = "geolocation=(), microphone=()"
+
+# ── CORS headers for API functions ─────────────────────────────
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Access-Control-Allow-Origin  = "*"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, x-cron-secret"

@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title id="doc-title">SmartFootballPredictions.com – AI Football Predictions</title>
+<meta id="doc-desc" name="description" content="AI-powered football predictions for Premier League, La Liga, Bundesliga, Serie A, Brasileirão, Primeira Liga and 10+ more leagues. GPT-4 analysis. 147+ predictions weekly."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030B18;--bg2:#071020;--bg3:#0B1729;--bg4:#101F35;--bg5:#172640;
+  --border:rgba(255,255,255,0.055);--border2:rgba(255,255,255,0.1);--border3:rgba(255,255,255,0.16);
+  --green:#07E87A;--green2:rgba(7,232,122,0.1);--green3:rgba(7,232,122,0.05);--greenfade:rgba(7,232,122,0.5);
+  --amber:#FFBF00;--amber2:rgba(255,191,0,0.1);
+  --blue:#3D8EFF;--blue2:rgba(61,142,255,0.1);
+  --red:#FF3A55;--red2:rgba(255,58,85,0.1);
+  --purple:#A78BFA;--purple2:rgba(167,139,250,0.1);
+  --text:#D8E8F5;--text2:#7B93AD;--text3:#3D5268;
+  --font-d:'Rajdhani',sans-serif;--font-b:'Nunito',sans-serif;--font-m:'JetBrains Mono',monospace;
+  --nav:60px;--sb:215px;--r:10px;--r2:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 100% 50% at 50% 0%,rgba(7,232,122,0.035),transparent 55%);pointer-events:none;z-index:0}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:2px}::-webkit-scrollbar-thumb:hover{background:var(--green)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:400;height:var(--nav);display:flex;align-items:center;padding:0 1.25rem;gap:0.75rem;background:rgba(3,11,24,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--font-d);font-size:1.3rem;font-weight:700;letter-spacing:0.06em;color:#fff;cursor:pointer;display:flex;align-items:center;gap:0;flex-shrink:0}
+.logo .sfp{color:var(--green)}
+.logo .com{font-size:0.58rem;font-family:var(--font-m);color:var(--text3);font-weight:400;border:1px solid var(--border2);padding:0.07rem 0.28rem;border-radius:3px;margin-left:3px;align-self:flex-start;margin-top:2px}
+.nav-links{display:flex;gap:1px;flex:1}
+.nl{padding:0.36rem 0.8rem;border-radius:7px;font-size:0.79rem;font-weight:600;color:var(--text2);background:none;border:none;cursor:pointer;transition:all 0.18s;font-family:var(--font-b)}
+.nl:hover{color:#fff;background:var(--bg4)}
+.nl.on{color:var(--green);background:var(--green2)}
+.nav-r{display:flex;align-items:center;gap:0.6rem;margin-left:auto;flex-shrink:0}
+.search-wrap{display:flex;align-items:center;gap:0.4rem;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:0.36rem 0.75rem;font-size:0.74rem;color:var(--text3);min-width:170px}
+.live-badge{display:flex;align-items:center;gap:0.32rem;padding:0.26rem 0.6rem;background:var(--red2);border:1px solid rgba(255,58,85,0.22);border-radius:100px;font-size:0.66rem;font-weight:700;color:var(--red);font-family:var(--font-m);white-space:nowrap}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--red);animation:blink 1.1s ease-in-out infinite}
+
+/* SHELL */
+.shell{display:grid;grid-template-columns:var(--sb) 1fr;min-height:100vh;padding-top:var(--nav)}
+
+/* SIDEBAR */
+.sb{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));overflow-y:auto;background:var(--bg2);border-right:1px solid var(--border);padding:0.6rem 0;scrollbar-width:thin;scrollbar-color:var(--bg5) transparent}
+.sb-label{padding:0.5rem 0.9rem 0.18rem;font-size:0.56rem;font-weight:700;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;font-family:var(--font-m)}
+.sbi{display:flex;align-items:center;gap:0.48rem;padding:0.44rem 0.9rem;cursor:pointer;transition:all 0.14s;border-left:2px solid transparent;font-size:0.77rem;color:var(--text2)}
+.sbi:hover{color:var(--text);background:var(--bg3);border-left-color:var(--border3)}
+.sbi.on{color:var(--green);background:var(--green3);border-left-color:var(--green);font-weight:600}
+.sbi .ico{font-size:0.88rem;width:16px;text-align:center;flex-shrink:0}
+.sbi .ct{margin-left:auto;font-size:0.6rem;font-family:var(--font-m);background:var(--bg4);padding:0.06rem 0.32rem;border-radius:3px;color:var(--text3)}
+.sbi.on .ct{background:var(--green2);color:var(--greenfade)}
+.sdiv{height:1px;background:var(--border);margin:0.4rem 0}
+
+/* MAIN */
+main{background:var(--bg);position:relative;z-index:1}
+
+/* PAGES */
+.page{display:none;padding:1.5rem;animation:fadeUp 0.28s ease both}
+.page.on{display:block}
+
+/* TICKER */
+.ticker{overflow:hidden;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:0.4rem 0;margin-bottom:1.1rem;white-space:nowrap;position:relative}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:36px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--bg2),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--bg2),transparent)}
+.ticker-inner{display:inline-flex;gap:2.5rem;animation:ticker 40s linear infinite}
+.ti{display:flex;align-items:center;gap:0.42rem;font-size:0.72rem}
+.ti-teams{font-weight:600;color:var(--text)}
+.ti-live{color:var(--red);font-weight:700;font-family:var(--font-m);font-size:0.64rem}
+.ti-score{color:#fff;font-family:var(--font-m);font-weight:700}
+.ti-time{color:var(--green);font-family:var(--font-m);font-size:0.66rem}
+.ti-sep{color:var(--text3)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--bg2),var(--bg3) 60%,var(--bg2));border:1px solid var(--border);border-radius:var(--r2);padding:2rem 2.25rem;margin-bottom:1.1rem;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.hero::before{content:'';position:absolute;top:-40%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(7,232,122,0.06),transparent 60%);pointer-events:none}
+.hero-h{font-family:var(--font-d);font-size:clamp(2.4rem,4vw,3.8rem);font-weight:700;letter-spacing:0.05em;line-height:0.93;color:#fff}
+.hero-h em{color:var(--green);font-style:normal}
+.hero-sub{color:var(--text2);font-size:0.86rem;line-height:1.65;margin:0.75rem 0 1.1rem;max-width:420px}
+.hero-btns{display:flex;gap:0.45rem;flex-wrap:wrap}
+.btn-p{padding:0.6rem 1.3rem;background:var(--green);color:var(--bg);font-weight:700;font-size:0.8rem;border:none;border-radius:8px;cursor:pointer;transition:all 0.2s;font-family:var(--font-b)}
+.btn-p:hover{background:#1fffa0;transform:translateY(-1px);box-shadow:0 6px 20px rgba(7,232,122,0.25)}
+.btn-g{padding:0.6rem 1.3rem;background:var(--bg4);color:var(--text);font-size:0.8rem;border:1px solid var(--border2);border-radius:8px;cursor:pointer;transition:all 0.2s;font-family:var(--font-b)}
+.btn-g:hover{background:var(--bg5)}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;flex-shrink:0}
+.hs{background:var(--bg4);border:1px solid var(--border);border-radius:10px;padding:0.85rem 0.95rem;text-align:center;position:relative;overflow:hidden;min-width:95px}
+.hs::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),transparent)}
+.hs-v{font-family:var(--font-d);font-size:1.9rem;font-weight:700;color:#fff;line-height:1}
+.hs-v.g{color:var(--green)}.hs-v.a{color:var(--amber)}
+.hs-l{font-size:0.64rem;color:var(--text2);margin-top:0.18rem}
+
+/* SECTION HEADER */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem}
+.sec-title{font-family:var(--font-d);font-size:1.2rem;font-weight:700;letter-spacing:0.06em;color:#fff}
+.sec-title em{color:var(--green);font-style:normal}
+.sec-action{font-size:0.74rem;color:var(--green);cursor:pointer;background:none;border:none;font-family:var(--font-b)}
+.sec-action:hover{opacity:0.7}
+
+/* DATE TABS */
+.date-row{display:flex;gap:0.32rem;margin-bottom:0.85rem;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.date-row::-webkit-scrollbar{display:none}
+.dt{flex-shrink:0;padding:0.45rem 0.8rem;border-radius:8px;background:var(--bg2);border:1px solid var(--border);cursor:pointer;text-align:center;transition:all 0.18s;min-width:58px}
+.dt:hover{border-color:var(--border2)}
+.dt.on{background:var(--green2);border-color:rgba(7,232,122,0.22)}
+.dt-d{font-size:0.56rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em}
+.dt-n{font-family:var(--font-d);font-size:1.25rem;font-weight:700;color:#fff;line-height:1.1}
+.dt-c{font-size:0.58rem;color:var(--text3);font-family:var(--font-m);margin-top:1px}
+.dt.on .dt-d,.dt.on .dt-n,.dt.on .dt-c{color:var(--green)}
+
+/* FILTER BAR */
+.fbar{display:flex;align-items:center;gap:0.32rem;margin-bottom:0.85rem;flex-wrap:wrap}
+.fb{padding:0.33rem 0.74rem;border-radius:6px;font-size:0.72rem;font-weight:600;color:var(--text2);background:var(--bg2);border:1px solid var(--border);cursor:pointer;transition:all 0.15s;font-family:var(--font-b)}
+.fb:hover{color:var(--text);border-color:var(--border2)}
+.fb.on{color:var(--green);background:var(--green2);border-color:rgba(7,232,122,0.2)}
+.fb-sep{width:1px;height:15px;background:var(--border);margin:0 0.1rem;flex-shrink:0}
+.fb-right{margin-left:auto}
+
+/* LEAGUE GROUP */
+.lg{margin-bottom:1rem;border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
+.lg-hd{display:flex;align-items:center;gap:0.6rem;padding:0.56rem 0.88rem;background:var(--bg2);cursor:pointer;transition:background 0.14s;user-select:none}
+.lg-hd:hover{background:var(--bg3)}
+.lg-flag{font-size:1rem}
+.lg-name{font-family:var(--font-d);font-size:0.93rem;font-weight:600;letter-spacing:0.04em;color:#fff}
+.lg-sub{font-size:0.62rem;color:var(--text3)}
+.lg-r{margin-left:auto;display:flex;align-items:center;gap:0.65rem}
+.lg-cnt{font-size:0.65rem;font-family:var(--font-m);color:var(--text3)}
+.chev{color:var(--text3);font-size:0.7rem;transition:transform 0.22s}
+.lg.closed .chev{transform:rotate(-90deg)}
+.lg.closed .lg-body{display:none}
+.lg-body{background:var(--bg)}
+
+/* TABLE HEADER */
+.tbl-hd{display:grid;grid-template-columns:76px 1fr 60px 1fr 104px 84px 94px;gap:0.38rem;padding:0.38rem 0.88rem;background:var(--bg3);border-top:1px solid var(--border)}
+.th{font-size:0.56rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.12em;font-family:var(--font-m)}
+.th.c{text-align:center}
+
+/* MATCH ROW */
+.mr{display:grid;grid-template-columns:76px 1fr 60px 1fr 104px 84px 94px;gap:0.38rem;align-items:center;padding:0.5rem 0.88rem;border-top:1px solid var(--border);transition:background 0.12s;cursor:pointer}
+.mr:hover{background:var(--bg2)}
+.mr:hover .mr-cta{color:var(--green)}
+.t-col{font-family:var(--font-m);font-size:0.74rem;font-weight:500;color:#fff;text-align:center}
+.t-dsm{font-size:0.58rem;color:var(--text3);text-align:center;margin-top:1px}
+.s-live{font-size:0.6rem;font-weight:700;color:var(--red);font-family:var(--font-m);background:var(--red2);padding:0.09rem 0.32rem;border-radius:3px;text-align:center;animation:blink 1.4s infinite}
+.tc{display:flex;align-items:center;gap:0.42rem}
+.tc.r{flex-direction:row-reverse;text-align:right}
+.badge-t{width:22px;height:22px;border-radius:50%;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:0.74rem;flex-shrink:0;border:1px solid var(--border2)}
+.tn{font-size:0.76rem;font-weight:500;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:108px}
+.tn.b{font-weight:700;color:#fff}
+.score-c{text-align:center}
+.score{font-family:var(--font-d);font-size:0.98rem;font-weight:700;color:#fff;letter-spacing:0.05em}
+.vs{font-family:var(--font-d);font-size:0.82rem;color:var(--text3);letter-spacing:0.08em}
+.prob-c{display:flex;flex-direction:column;align-items:center;gap:2px}
+.pb{display:flex;gap:1px;height:5px;border-radius:100px;overflow:hidden;width:90px}
+.ps{height:100%;border-radius:100px}
+.ph{background:var(--green)}.pd{background:var(--amber)}.pa{background:var(--blue)}
+.pnums{display:flex;font-size:0.55rem;font-family:var(--font-m);color:var(--text3);width:90px;justify-content:space-between}
+.conf-c{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.conf-v{font-size:0.68rem;font-family:var(--font-m);font-weight:700}
+.ch{color:var(--green)}.cm{color:var(--amber)}.cl{color:var(--red)}
+.ou-tag{font-size:0.57rem;font-family:var(--font-m);color:var(--amber);background:var(--amber2);padding:0.06rem 0.26rem;border-radius:3px;border:1px solid rgba(255,191,0,0.15)}
+.mr-cta{font-size:0.68rem;font-weight:700;color:var(--text2);transition:color 0.14s;font-family:var(--font-m);text-align:right;white-space:nowrap}
+
+/* MATCH DETAIL */
+.breadcrumb{display:flex;align-items:center;gap:0.38rem;font-size:0.68rem;color:var(--text3);margin-bottom:1rem;flex-wrap:wrap}
+.bc-link{color:var(--text2);cursor:pointer;transition:color 0.14s}
+.bc-link:hover{color:var(--green)}
+.bc-sep{color:var(--text3)}
+.match-h1{font-family:var(--font-d);font-size:clamp(1.4rem,3vw,2rem);font-weight:700;letter-spacing:0.04em;color:#fff;margin-bottom:0.25rem;line-height:1.1}
+.match-meta-desc{font-size:0.78rem;color:var(--text2);margin-bottom:1rem;line-height:1.5;max-width:680px}
+.match-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.6rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.match-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green) 30%,var(--amber) 70%,transparent)}
+.mc-league{display:flex;align-items:center;gap:0.45rem;font-size:0.68rem;color:var(--text2);margin-bottom:1rem}
+.teams-row{display:flex;align-items:center;justify-content:space-between;gap:1.2rem}
+.team-blk{flex:1;text-align:center}
+.team-crest{width:58px;height:58px;background:var(--bg4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 0.55rem;border:2px solid var(--border2);transition:all 0.25s}
+.team-crest:hover{border-color:var(--green);transform:scale(1.06)}
+.team-name-big{font-family:var(--font-d);font-size:1.3rem;font-weight:700;letter-spacing:0.04em;color:#fff}
+.team-role{font-size:0.63rem;color:var(--text3);margin-top:0.12rem}
+.team-form{display:flex;gap:3px;justify-content:center;margin-top:0.42rem}
+.fb-sq{width:18px;height:18px;border-radius:3px;font-size:0.58rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.fw{background:rgba(7,232,122,0.17);color:var(--green);border:1px solid rgba(7,232,122,0.25)}
+.fd{background:rgba(255,191,0,0.17);color:var(--amber);border:1px solid rgba(255,191,0,0.25)}
+.fl{background:rgba(255,58,85,0.17);color:var(--red);border:1px solid rgba(255,58,85,0.25)}
+.vs-blk{text-align:center;flex-shrink:0}
+.vs-big{font-family:var(--font-d);font-size:3rem;font-weight:700;color:rgba(255,255,255,0.04);display:block;line-height:1;letter-spacing:0.1em}
+.pred-tag{display:inline-flex;align-items:center;gap:0.28rem;padding:0.25rem 0.72rem;background:var(--green2);border:1px solid rgba(7,232,122,0.2);border-radius:100px;font-size:0.68rem;color:var(--green);font-weight:700;margin-top:0.42rem}
+
+.match-layout{display:grid;grid-template-columns:1fr 285px;gap:1rem;align-items:start}
+.match-main{display:flex;flex-direction:column;gap:0.9rem}
+.match-side{display:flex;flex-direction:column;gap:0.8rem}
+
+.scard{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:0.95rem 1.05rem}
+.scard-title{font-size:0.58rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.15em;font-family:var(--font-m);margin-bottom:0.7rem;display:flex;align-items:center;gap:0.35rem}
+.scard-title .dot{width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+.prob-track{display:flex;height:10px;border-radius:100px;overflow:hidden;gap:2px;margin:0.4rem 0}
+.prob-seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:0.58rem;font-weight:700;color:var(--bg);font-family:var(--font-m)}
+.prob-vals{display:flex;justify-content:space-between;margin-top:0.5rem}
+.pv{text-align:center}
+.pv .n{font-family:var(--font-d);font-size:1.7rem;font-weight:700;line-height:1}
+.pv .l{font-size:0.6rem;color:var(--text3);margin-top:0.08rem}
+
+.goals-row{display:flex;align-items:center;justify-content:space-around;padding:0.2rem 0}
+.gnum{font-family:var(--font-d);font-size:2.8rem;font-weight:700;color:#fff;line-height:1}
+.gsep{color:var(--text3);font-size:1.3rem}
+.ou-big{text-align:center;margin-top:0.6rem;padding:0.38rem;background:var(--green2);border:1px solid rgba(7,232,122,0.15);border-radius:7px;font-size:0.76rem;font-weight:700;color:var(--green)}
+
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:0.35rem;padding:0.3rem 0}
+.ring-svg{width:82px;height:82px;transform:rotate(-90deg)}
+.ring-trk{fill:none;stroke:var(--bg4);stroke-width:8}
+.ring-fill{fill:none;stroke:var(--green);stroke-width:8;stroke-linecap:round;stroke-dasharray:201;transition:stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1)}
+.ring-num{font-family:var(--font-d);font-size:1.45rem;font-weight:700;color:var(--green);text-align:center}
+.ring-lbl{font-size:0.62rem;color:var(--text3);text-align:center}
+
+.mini2{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem}
+.msb{text-align:center;padding:0.6rem;background:var(--bg3);border:1px solid var(--border);border-radius:8px}
+.msb-v{font-family:var(--font-d);font-size:1.35rem;font-weight:700;color:#fff;line-height:1}
+.msb-l{font-size:0.6rem;color:var(--text3);margin-top:0.18rem}
+
+.ai-blk{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.ai-hd{display:flex;align-items:center;gap:0.5rem;padding:0.75rem 1.05rem;border-bottom:1px solid var(--border);background:var(--bg3)}
+.ai-badge{padding:0.13rem 0.42rem;background:var(--green2);border:1px solid rgba(7,232,122,0.2);border-radius:4px;font-size:0.57rem;font-family:var(--font-m);color:var(--green);font-weight:700;letter-spacing:0.1em}
+.ai-model{font-size:0.63rem;color:var(--text3);font-family:var(--font-m)}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s ease-in-out infinite;flex-shrink:0}
+.ai-body{padding:1.05rem}
+.kfs{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:0.8rem}
+.kf{display:flex;gap:0.48rem;padding:0.46rem 0.62rem;background:var(--bg3);border:1px solid var(--border);border-radius:7px;font-size:0.76rem;color:var(--text2);line-height:1.45;align-items:flex-start}
+.kf-arr{color:var(--green);flex-shrink:0;font-size:0.68rem;margin-top:2px}
+.ai-text{font-size:0.78rem;color:var(--text2);line-height:1.8}
+.ai-text p{margin-bottom:0.55rem}
+.ai-text p:last-child{margin-bottom:0}
+.ai-disc{font-size:0.65rem;color:var(--text3);font-style:italic;margin-top:0.6rem;padding-top:0.6rem;border-top:1px solid var(--border);line-height:1.5}
+
+.seo-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:0.95rem 1.05rem}
+.seo-url{color:var(--green);font-family:var(--font-m);font-size:0.63rem;margin-bottom:0.26rem;word-break:break-all}
+.seo-t{font-weight:700;color:#7AB8FF;font-size:0.78rem;margin-bottom:0.26rem}
+.seo-d{color:var(--text2);line-height:1.5;font-size:0.71rem}
+.schema-tags{display:flex;flex-wrap:wrap;gap:0.28rem;margin-top:0.45rem}
+.stag{padding:0.12rem 0.38rem;background:var(--purple2);border:1px solid rgba(167,139,250,0.2);border-radius:4px;font-size:0.58rem;font-family:var(--font-m);color:var(--purple)}
+
+.qs-row{display:flex;justify-content:space-between;align-items:center;padding:0.45rem 0;border-bottom:1px solid var(--border)}
+.qs-row:last-child{border-bottom:none}
+.qs-lbl{font-size:0.74rem;color:var(--text2)}
+.qs-val{font-size:0.74rem;font-weight:700;color:#fff;font-family:var(--font-m)}
+.qs-val.g{color:var(--green)}.qs-val.a{color:var(--amber)}
+
+.aff-card{background:var(--bg2);border:1px solid rgba(255,191,0,0.1);border-radius:12px;padding:0.95rem 1.05rem}
+.aff-title{font-size:0.76rem;font-weight:700;color:var(--text);margin-bottom:0.18rem}
+.aff-sub{font-size:0.64rem;color:var(--text3);margin-bottom:0.6rem}
+.aff-btn{display:flex;align-items:center;justify-content:space-between;padding:0.52rem 0.76rem;background:var(--bg3);border:1px solid var(--border);border-radius:8px;margin-bottom:0.35rem;cursor:pointer;transition:all 0.18s;text-decoration:none}
+.aff-btn:hover{background:var(--bg4);border-color:rgba(255,191,0,0.22)}
+.aff-name{font-size:0.76rem;color:var(--text);display:flex;align-items:center;gap:0.35rem}
+.aff-act{font-size:0.66rem;color:var(--amber);font-family:var(--font-m)}
+
+.rel-list{display:flex;flex-direction:column;gap:0.4rem}
+.rel-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:0.56rem 0.76rem;cursor:pointer;transition:all 0.18s;display:flex;align-items:center;justify-content:space-between}
+.rel-card:hover{border-color:rgba(7,232,122,0.18);background:var(--bg4)}
+.rel-match{font-size:0.74rem;font-weight:600;color:var(--text)}
+.rel-sub{font-size:0.61rem;color:var(--text3)}
+.rel-conf{font-size:0.64rem;font-family:var(--font-m);color:var(--green)}
+
+/* BLOG */
+.blog-top{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.1rem 1.6rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.85rem}
+.bc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:all 0.22s;display:flex;flex-direction:column}
+.bc:hover{border-color:rgba(7,232,122,0.18);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.35)}
+.bc-img{height:125px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;position:relative}
+.bc-img.pl{background:linear-gradient(135deg,#1a2980,#26d0ce)}
+.bc-img.ll{background:linear-gradient(135deg,#7b0c00,#f39c12)}
+.bc-img.bl{background:linear-gradient(135deg,#1F2C3A,#2980B9)}
+.bc-img.cl{background:linear-gradient(135deg,#0A0A20,#1a1a50)}
+.bc-img.br{background:linear-gradient(135deg,#005C2C,#F5C400)}
+.bc-img.pt{background:linear-gradient(135deg,#003900,#CC0000)}
+.bc-img.sa{background:linear-gradient(135deg,#006341,#003580)}
+.bc-body{padding:0.85rem;flex:1;display:flex;flex-direction:column}
+.bc-cat{display:inline-block;padding:0.14rem 0.48rem;border-radius:4px;font-size:0.6rem;font-family:var(--font-m);font-weight:700;letter-spacing:0.07em;margin-bottom:0.5rem}
+.cat-wp{background:var(--green2);color:var(--green);border:1px solid rgba(7,232,122,0.18)}
+.cat-pr{background:var(--blue2);color:var(--blue);border:1px solid rgba(61,142,255,0.18)}
+.cat-an{background:var(--amber2);color:var(--amber);border:1px solid rgba(255,191,0,0.18)}
+.cat-re{background:var(--purple2);color:var(--purple);border:1px solid rgba(167,139,250,0.18)}
+.bc-title{font-size:0.84rem;font-weight:700;color:#fff;line-height:1.4;margin-bottom:0.42rem;flex:1;transition:color 0.18s}
+.bc:hover .bc-title{color:var(--green)}
+.bc-excerpt{font-size:0.72rem;color:var(--text2);line-height:1.5;margin-bottom:0.6rem}
+.bc-foot{display:flex;justify-content:space-between;align-items:center;padding-top:0.5rem;border-top:1px solid var(--border)}
+.bc-date{font-size:0.62rem;color:var(--text3)}
+.bc-read{font-size:0.66rem;color:var(--green)}
+
+/* BLOG SINGLE */
+.blog-single{max-width:790px}
+.bs-cat{display:inline-block;padding:0.16rem 0.5rem;border-radius:5px;font-size:0.62rem;font-family:var(--font-m);font-weight:700;margin-bottom:0.65rem}
+.bs-h1{font-family:var(--font-d);font-size:clamp(1.65rem,4vw,2.5rem);font-weight:700;letter-spacing:0.04em;color:#fff;line-height:1.05;margin-bottom:0.6rem}
+.bs-meta{display:flex;align-items:center;gap:0.7rem;font-size:0.7rem;color:var(--text3);flex-wrap:wrap;margin-bottom:1.1rem}
+.bs-body{font-size:0.86rem;line-height:1.85;color:var(--text2)}
+.bs-body h2{font-family:var(--font-d);font-size:1.4rem;font-weight:700;color:#fff;margin:1.5rem 0 0.5rem;letter-spacing:0.04em}
+.bs-body h3{font-family:var(--font-d);font-size:1.1rem;font-weight:600;color:var(--text);margin:1.1rem 0 0.42rem}
+.bs-body p{margin-bottom:0.85rem}
+.bs-body ul{margin:0.38rem 0 0.85rem 1rem;display:flex;flex-direction:column;gap:0.32rem}
+.bs-body li{font-size:0.83rem;color:var(--text2)}
+.bs-body li::marker{color:var(--green)}
+.hl-box{background:var(--green2);border:1px solid rgba(7,232,122,0.15);border-radius:8px;padding:0.85rem 1rem;margin:0.8rem 0;font-size:0.81rem;color:var(--text)}
+.hl-box strong{color:var(--green)}
+.mref{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:0.75rem 0.85rem;margin:0.6rem 0;cursor:pointer;transition:all 0.18s;display:flex;align-items:center;justify-content:space-between}
+.mref:hover{border-color:rgba(7,232,122,0.18);background:var(--bg3)}
+.mref-teams{font-weight:700;color:#fff;font-size:0.8rem}
+.mref-meta{font-size:0.65rem;color:var(--text3)}
+.mref-cta{font-size:0.68rem;color:var(--green);font-family:var(--font-m)}
+.disc-box{margin-top:1.3rem;padding:0.85rem;background:var(--bg2);border:1px solid var(--border);border-radius:8px;font-size:0.68rem;color:var(--text3);line-height:1.55}
+
+/* ACCURACY */
+.acc-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:0.7rem;margin-bottom:1.1rem}
+.acc-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center;position:relative;overflow:hidden}
+.acc-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),transparent)}
+.acc-big{font-family:var(--font-d);font-size:2.6rem;font-weight:700;line-height:1;color:#fff}
+.acc-big.g{color:var(--green)}.acc-big.a{color:var(--amber)}
+.acc-lbl{font-size:0.66rem;color:var(--text2);margin-top:0.28rem}
+.league-tbl{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.lt-hd{display:grid;grid-template-columns:1.4fr 55px 55px 130px 66px;gap:0.5rem;padding:0.5rem 0.88rem;background:var(--bg3);border-bottom:1px solid var(--border)}
+.lt-row{display:grid;grid-template-columns:1.4fr 55px 55px 130px 66px;gap:0.5rem;padding:0.58rem 0.88rem;border-bottom:1px solid var(--border);align-items:center;transition:background 0.14s}
+.lt-row:last-child{border-bottom:none}
+.lt-row:hover{background:var(--bg3)}
+.lt-lg{display:flex;align-items:center;gap:0.52rem;font-size:0.76rem}
+.lt-n{font-family:var(--font-m);font-size:0.72rem;color:var(--text2);text-align:center}
+.lt-acc{font-family:var(--font-m);font-size:0.76rem;font-weight:700;color:var(--green);text-align:center}
+.lt-bar-wrap{display:flex;align-items:center}
+.lt-bar{height:5px;border-radius:100px;background:var(--bg4);overflow:hidden;flex:1}
+.lt-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--greenfade));border-radius:100px}
+
+/* LOADING / UTIL */
+.loading-row{display:flex;align-items:center;justify-content:center;gap:0.45rem;padding:1.5rem;color:var(--text3);font-size:0.78rem}
+.spin{width:15px;height:15px;border:2px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite;flex-shrink:0}
+.empty-state{text-align:center;padding:2.5rem 1rem;color:var(--text3);font-size:0.82rem}
+.empty-state .icon{font-size:2.5rem;margin-bottom:0.5rem}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);background:var(--bg2);padding:2rem 1.5rem 1.25rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.25rem;margin-bottom:1.4rem}
+.footer-logo{font-family:var(--font-d);font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:0.42rem}
+.footer-logo em{color:var(--green);font-style:normal}
+.footer-desc{font-size:0.72rem;color:var(--text3);line-height:1.6}
+.footer-h{font-size:0.58rem;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:0.5rem;font-family:var(--font-m)}
+.footer-link{display:block;font-size:0.74rem;color:var(--text3);padding:0.16rem 0;cursor:pointer;transition:color 0.14s}
+.footer-link:hover{color:var(--green)}
+.footer-bot{display:flex;justify-content:space-between;align-items:center;padding-top:0.9rem;border-top:1px solid var(--border);font-size:0.66rem;color:var(--text3);flex-wrap:wrap;gap:0.45rem}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.25}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .hero-stats{display:none}
+  .match-layout{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr 1fr}
+  .acc-hero{grid-template-columns:1fr 1fr}
+}
+@media(max-width:800px){
+  :root{--sb:0px}
+  .sb{display:none}
+  .shell{grid-template-columns:1fr}
+  .tbl-hd,.mr{grid-template-columns:68px 1fr 56px 1fr}
+  .tbl-hd .th:nth-child(5),.tbl-hd .th:nth-child(6),.tbl-hd .th:nth-child(7),
+  .mr .prob-c,.mr .conf-c,.mr .mr-cta{display:none}
+  .blog-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .acc-hero{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="go('home')">
+    SMART<span class="sfp">FOOTBALL</span>PREDICTIONS<span class="com">.COM</span>
+  </div>
+  <div class="nav-links">
+    <button class="nl on" id="nl-home" onclick="goNav('home',this)">Home</button>
+    <button class="nl" id="nl-matches" onclick="goNav('matches',this)">Predictions</button>
+    <button class="nl" id="nl-blog" onclick="goNav('blog',this)">Blog</button>
+    <button class="nl" id="nl-accuracy" onclick="goNav('accuracy',this)">Accuracy</button>
+  </div>
+  <div class="nav-r">
+    <div class="search-wrap">
+      <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.35-4.35"/></svg>
+      &nbsp;Search team or match...
+    </div>
+    <div class="live-badge"><div class="ldot"></div><span id="live-num">14</span>&nbsp;LIVE</div>
+  </div>
+</nav>
+
+<div class="shell">
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-label">Navigation</div>
+  <div class="sbi on" onclick="go('home')"><span class="ico">🏠</span>Home</div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">📅</span>Predictions<span class="ct" id="sb-total">147</span></div>
+  <div class="sbi" onclick="go('blog')"><span class="ico">✍️</span>Blog<span class="ct">24</span></div>
+  <div class="sbi" onclick="go('accuracy')"><span class="ico">🏆</span>Accuracy<span class="ct" id="sb-acc">72%</span></div>
+  <div class="sdiv"></div>
+  <div class="sb-label">Top Leagues</div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>Premier League<span class="ct">10</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇪🇸</span>La Liga<span class="ct">10</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇪🇺</span>Champions League<span class="ct">8</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇮🇹</span>Serie A<span class="ct">10</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇩🇪</span>Bundesliga<span class="ct">9</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇫🇷</span>Ligue 1<span class="ct">10</span></div>
+  <div class="sdiv"></div>
+  <div class="sb-label">More Leagues</div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇵🇹</span>Primeira Liga<span class="ct">9</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇧🇷</span>Brasileirão A<span class="ct">10</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇧🇷</span>Brasileirão B<span class="ct">10</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>Championship<span class="ct">12</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>League One<span class="ct">11</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇫🇷</span>Ligue 2<span class="ct">10</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇮🇹</span>Serie B<span class="ct">10</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇩🇪</span>2. Bundesliga<span class="ct">9</span></div>
+  <div class="sbi" onclick="go('matches')"><span class="ico">🇳🇱</span>Eredivisie<span class="ct">9</span></div>
+  <div class="sdiv"></div>
+  <div class="sb-label">International</div>
+  <div class="sbi"><span class="ico">🌍</span>WC Qualifiers<span class="ct">18</span></div>
+  <div class="sbi"><span class="ico">🌎</span>Copa Libertadores<span class="ct">8</span></div>
+</aside>
+
+<main>
+
+<!-- HOME PAGE -->
+<div id="pg-home" class="page on">
+  <div class="hero">
+    <div>
+      <div class="hero-h">147+ GAMES<br><em>THIS WEEK</em><br>PREDICTED</div>
+      <div class="hero-sub">AI-powered statistical football predictions for 15+ leagues. Every match gets its own unique SEO page with GPT-4 analysis, Poisson statistics, confidence scores and odds comparison.</div>
+      <div class="hero-btns">
+        <button class="btn-p" onclick="go('matches')">View All Predictions →</button>
+        <button class="btn-g" onclick="go('blog')">Read AI Blog</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-v g" id="stat-total">—</div><div class="hs-l">Predictions/Week</div></div>
+      <div class="hs"><div class="hs-v" id="stat-leagues">15</div><div class="hs-l">Leagues</div></div>
+      <div class="hs"><div class="hs-v a" id="stat-acc">—</div><div class="hs-l">Accuracy</div></div>
+      <div class="hs"><div class="hs-v g">AI</div><div class="hs-l">GPT-4 Powered</div></div>
+    </div>
+  </div>
+
+  <!-- TICKER — filled by JS from live MongoDB data -->
+  <div class="ticker" id="live-ticker" style="display:none">
+    <div class="ticker-inner" id="ticker-inner"></div>
+  </div>
+  <!-- shown while data loads -->
+  <div id="ticker-loading" style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:0.55rem 1rem;margin-bottom:1.1rem;font-size:0.72rem;color:var(--text3);text-align:center">
+    ⏳ Connecting to live scores...
+  </div>
+
+  <div class="sec-hd">
+    <div class="sec-title">TODAY'S <em>HIGHLIGHTS</em></div>
+    <button class="sec-action" onclick="go('matches')">See all →</button>
+  </div>
+  <div id="home-matches"><div class="loading-row"><div class="spin"></div>Loading predictions...</div></div>
+
+  <div class="sec-hd" style="margin-top:1.4rem">
+    <div class="sec-title">LATEST <em>BLOG</em></div>
+    <button class="sec-action" onclick="go('blog')">All articles →</button>
+  </div>
+  <div class="blog-grid" id="home-blogs"><div class="loading-row" style="grid-column:1/-1"><div class="spin"></div>Loading blog posts...</div></div>
+</div>
+
+<!-- MATCHES PAGE -->
+<div id="pg-matches" class="page">
+  <div class="sec-hd">
+    <div class="sec-title">ALL <em>PREDICTIONS</em></div>
+    <span style="font-size:0.74rem;color:var(--text2)"><span style="color:var(--green);font-family:var(--font-m)" id="total-count">147</span> matches this week</span>
+  </div>
+  <div class="date-row" id="date-tabs"></div>
+  <div class="fbar" id="filter-bar">
+    <button class="fb on" onclick="setFilter('all',this)">All</button>
+    <button class="fb" onclick="setFilter('Premier League',this)">🏴󠁧󠁢󠁥󠁮󠁧󠁿 PL</button>
+    <button class="fb" onclick="setFilter('La Liga',this)">🇪🇸 La Liga</button>
+    <button class="fb" onclick="setFilter('Bundesliga',this)">🇩🇪 BL</button>
+    <button class="fb" onclick="setFilter('Serie A',this)">🇮🇹 Serie A</button>
+    <button class="fb" onclick="setFilter('Ligue 1',this)">🇫🇷 L1</button>
+    <button class="fb" onclick="setFilter('Champions League',this)">🇪🇺 UCL</button>
+    <button class="fb" onclick="setFilter('Primeira Liga',this)">🇵🇹 Liga PT</button>
+    <button class="fb" onclick="setFilter('Brasileirão A',this)">🇧🇷 Brasil</button>
+    <button class="fb" onclick="setFilter('Championship',this)">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Champ</button>
+    <div class="fb-sep"></div>
+    <button class="fb fb-right" id="sort-btn" onclick="toggleSort()">Sort: Time ↕</button>
+  </div>
+  <div id="matches-container"><div class="loading-row"><div class="spin"></div>Loading predictions...</div></div>
+</div>
+
+<!-- MATCH DETAIL PAGE -->
+<div id="pg-match" class="page">
+  <div id="match-content"><div class="loading-row"><div class="spin"></div>Loading prediction...</div></div>
+</div>
+
+<!-- BLOG LIST PAGE -->
+<div id="pg-blog" class="page">
+  <div class="blog-top">
+    <div>
+      <div class="sec-title" style="margin-bottom:0.2rem">AI FOOTBALL <em>BLOG</em></div>
+      <div style="font-size:0.74rem;color:var(--text2)">GPT-4 writes fresh articles daily — previews, picks, analysis</div>
+    </div>
+    <div class="fbar" style="margin:0">
+      <button class="fb on" onclick="setBlogCat('all',this)">All</button>
+      <button class="fb" onclick="setBlogCat('weekend-picks',this)">Weekend Picks</button>
+      <button class="fb" onclick="setBlogCat('daily-preview',this)">Daily Preview</button>
+      <button class="fb" onclick="setBlogCat('results-review',this)">Results</button>
+    </div>
+  </div>
+  <div class="blog-grid" id="blog-container"><div class="loading-row" style="grid-column:1/-1"><div class="spin"></div>Loading blog posts...</div></div>
+</div>
+
+<!-- BLOG POST PAGE -->
+<div id="pg-blog-post" class="page">
+  <div id="blog-post-content" class="blog-single"><div class="loading-row"><div class="spin"></div>Loading article...</div></div>
+</div>
+
+<!-- ACCURACY PAGE -->
+<div id="pg-accuracy" class="page">
+  <div class="sec-hd">
+    <div class="sec-title">PREDICTION <em>ACCURACY</em></div>
+    <span style="font-size:0.74rem;color:var(--text2)">All-time · live from database</span>
+  </div>
+  <div class="acc-hero">
+    <div class="acc-card"><div class="acc-big g" id="acc-overall">—</div><div class="acc-lbl">Overall Accuracy</div></div>
+    <div class="acc-card"><div class="acc-big" id="acc-correct">—</div><div class="acc-lbl">Correct Predictions</div></div>
+    <div class="acc-card"><div class="acc-big" id="acc-total">—</div><div class="acc-lbl">Total Resolved</div></div>
+    <div class="acc-card"><div class="acc-big g" id="acc-best">—</div><div class="acc-lbl">Best League</div></div>
+  </div>
+  <div class="league-tbl">
+    <div class="lt-hd">
+      <div class="th">League</div>
+      <div class="th" style="text-align:center">Total</div>
+      <div class="th" style="text-align:center">Correct</div>
+      <div class="th">Accuracy Bar</div>
+      <div class="th" style="text-align:center">%</div>
+    </div>
+    <div id="acc-table"><div class="loading-row"><div class="spin"></div>Loading accuracy data...</div></div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Smart<em>Football</em>Predictions<span style="color:var(--text3)">.com</span></div>
+      <div class="footer-desc">AI-powered statistical predictions for 15+ football leagues. Every match gets its own unique SEO page with GPT-4 analysis. 147+ predictions per week. For entertainment purposes only.</div>
+    </div>
+    <div>
+      <div class="footer-h">Top Leagues</div>
+      <span class="footer-link">Premier League 🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+      <span class="footer-link">La Liga 🇪🇸</span>
+      <span class="footer-link">Bundesliga 🇩🇪</span>
+      <span class="footer-link">Serie A 🇮🇹</span>
+      <span class="footer-link">Ligue 1 🇫🇷</span>
+      <span class="footer-link">Champions League 🇪🇺</span>
+    </div>
+    <div>
+      <div class="footer-h">More Leagues</div>
+      <span class="footer-link">Primeira Liga 🇵🇹</span>
+      <span class="footer-link">Brasileirão A &amp; B 🇧🇷</span>
+      <span class="footer-link">EFL Championship 🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+      <span class="footer-link">League One 🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+      <span class="footer-link">Serie B 🇮🇹</span>
+      <span class="footer-link">Eredivisie 🇳🇱</span>
+    </div>
+    <div>
+      <div class="footer-h">Technology</div>
+      <span class="footer-link">Poisson Distribution Model</span>
+      <span class="footer-link">OpenAI GPT-4 Analysis</span>
+      <span class="footer-link">Football API Data</span>
+      <span class="footer-link">Auto-updated Hourly</span>
+      <div class="footer-h" style="margin-top:0.9rem">Legal</div>
+      <div class="footer-desc">Not betting advice. 18+ only. Always gamble responsibly. BeGambleAware.org</div>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2026 SmartFootballPredictions.com — Statistical estimates only. Not affiliated with any football organisation.</span>
+    <span style="font-family:var(--font-m);font-size:0.6rem">GPT-4 · Poisson Model · 15 Leagues · Netlify + MongoDB</span>
+  </div>
+</footer>
+
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// SmartFootballPredictions.com — LIVE DATA ENGINE
+// ═══════════════════════════════════════════════════════════════════
+// All data comes from MongoDB via Netlify Functions.
+// Zero hardcoded sample data.
+// Shows clear, actionable error messages if APIs are not configured.
+// ═══════════════════════════════════════════════════════════════════
+
+'use strict';
+
+// ── API endpoints ────────────────────────────────────────────────────
+const API = {
+  matches:    '/.netlify/functions/getMatches',
+  prediction: '/.netlify/functions/getPrediction',
+  blogs:      '/.netlify/functions/getBlogs',
+  accuracy:   '/.netlify/functions/getAccuracy',
+};
+
+// ── Global app state ─────────────────────────────────────────────────
+const S = {
+  page: 'home',
+  matchSlug: null,
+  blogSlug: null,
+  filter: 'all',
+  blogCat: 'all',
+  allGroups: [],   // cached from last getMatches call
+  allBlogs: [],    // cached from last getBlogs call
+};
+
+// ════════════════════════════════════════════════════════════════════
+// UTILITIES
+// ════════════════════════════════════════════════════════════════════
+
+function fmtTime(d) {
+  const dt = new Date(d);
+  return dt.getUTCHours().toString().padStart(2,'0') + ':' + dt.getUTCMinutes().toString().padStart(2,'0');
+}
+function fmtDate(d) {
+  return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}
+function fmtDateFull(d) {
+  return new Date(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+}
+function isLive(s)  { return ['1H','2H','HT','ET','BT','P','LIVE'].includes(s); }
+function isFT(s)    { return ['FT','AET','PEN','AWD','WO'].includes(s); }
+function confClass(v) { return v >= 70 ? 'ch' : v >= 55 ? 'cm' : 'cl'; }
+function slugify(s) {
+  return s.toLowerCase().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').trim();
+}
+
+// ── UI building blocks ───────────────────────────────────────────────
+
+function html_spinner(msg = 'Loading live data from MongoDB...') {
+  return `<div class="loading-row"><div class="spin"></div>${msg}</div>`;
+}
+
+function html_error(title, detail = '') {
+  return `
+    <div style="margin:1.5rem 0;padding:1.2rem 1.4rem;background:rgba(255,58,85,0.06);
+      border:1px solid rgba(255,58,85,0.22);border-radius:12px;">
+      <div style="color:var(--red);font-weight:700;font-size:0.88rem;margin-bottom:${detail?'0.5rem':'0'}">
+        ⚠ ${title}
+      </div>
+      ${detail ? `<div style="color:var(--text3);font-size:0.74rem;line-height:1.7">${detail}</div>` : ''}
+    </div>`;
+}
+
+function html_empty(icon, title, hint = '') {
+  return `
+    <div style="text-align:center;padding:3.5rem 1rem;color:var(--text3);">
+      <div style="font-size:3rem;margin-bottom:0.6rem">${icon}</div>
+      <div style="font-size:0.9rem;font-weight:700;color:var(--text2);margin-bottom:${hint?'0.35rem':'0'}">${title}</div>
+      ${hint ? `<div style="font-size:0.74rem;line-height:1.65;max-width:480px;margin:0 auto">${hint}</div>` : ''}
+    </div>`;
+}
+
+// ════════════════════════════════════════════════════════════════════
+// LIVE API LAYER — no fallback, throws real errors
+// ════════════════════════════════════════════════════════════════════
+
+async function apiGet(url) {
+  let res;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(12000) });
+  } catch (networkErr) {
+    if (networkErr.name === 'TimeoutError') {
+      throw new Error('Request timed out. Check your Netlify Function is deployed and MongoDB is reachable.');
+    }
+    throw new Error('Network error: ' + networkErr.message);
+  }
+
+  if (!res.ok) {
+    let errMsg = `HTTP ${res.status}`;
+    try {
+      const j = await res.json();
+      errMsg = j.error || j.message || errMsg;
+    } catch(_) {}
+    throw new Error(errMsg);
+  }
+
+  const data = await res.json();
+  if (data.success === false) {
+    throw new Error(data.error || 'Function returned success:false');
+  }
+  return data;
+}
+
+// ════════════════════════════════════════════════════════════════════
+// ROUTER
+// ════════════════════════════════════════════════════════════════════
+
+function go(page, arg) {
+  // Hide all pages and clear nav active states
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nl, .sbi').forEach(el => el.classList.remove('on'));
+
+  S.page = page;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Activate nav link
+  const navIds = { home:'nl-home', matches:'nl-matches', match:'nl-matches', blog:'nl-blog', 'blog-post':'nl-blog', accuracy:'nl-accuracy' };
+  if (navIds[page]) document.getElementById(navIds[page])?.classList.add('on');
+
+  // Activate sidebar item
+  const sbiMap = { home:0, matches:1, match:1, blog:2, 'blog-post':2, accuracy:3 };
+  if (sbiMap[page] !== undefined) {
+    document.querySelectorAll('.sbi')[sbiMap[page]]?.classList.add('on');
+  }
+
+  // Update document title
+  const pageTitles = {
+    home:     'SmartFootballPredictions.com – Live AI Football Predictions',
+    matches:  'All Predictions | SmartFootballPredictions',
+    blog:     'AI Football Blog | SmartFootballPredictions',
+    accuracy: 'Prediction Accuracy | SmartFootballPredictions',
+  };
+  if (pageTitles[page]) document.getElementById('doc-title').textContent = pageTitles[page];
+
+  // Show page and load data
+  if (page === 'home') {
+    document.getElementById('pg-home').classList.add('on');
+    loadHome();
+  } else if (page === 'matches') {
+    document.getElementById('pg-matches').classList.add('on');
+    loadMatches();
+  } else if (page === 'match') {
+    S.matchSlug = arg || S.matchSlug;
+    document.getElementById('pg-match').classList.add('on');
+    loadMatch();
+  } else if (page === 'blog') {
+    document.getElementById('pg-blog').classList.add('on');
+    loadBlog();
+  } else if (page === 'blog-post') {
+    S.blogSlug = arg || S.blogSlug;
+    document.getElementById('pg-blog-post').classList.add('on');
+    loadBlogPost();
+  } else if (page === 'accuracy') {
+    document.getElementById('pg-accuracy').classList.add('on');
+    loadAccuracy();
+  }
+}
+
+function goNav(page, el) {
+  document.querySelectorAll('.nl').forEach(n => n.classList.remove('on'));
+  el.classList.add('on');
+  go(page);
+}
+
+// ════════════════════════════════════════════════════════════════════
+// DATE TABS
+// ════════════════════════════════════════════════════════════════════
+
+function buildDateTabs() {
+  const wrap = document.getElementById('date-tabs');
+  if (!wrap) return;
+  const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const now = new Date();
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now);
+    d.setDate(d.getDate() + i);
+    html += `<div class="dt ${i===0?'on':''}"
+      onclick="document.querySelectorAll('.dt').forEach(x=>x.classList.remove('on'));this.classList.add('on')">
+      <div class="dt-d">${i===0?'Today':dayNames[d.getDay()]}</div>
+      <div class="dt-n">${d.getDate()}</div>
+      <div class="dt-c">${(d.getMonth()+1)}/${d.getDate()}</div>
+    </div>`;
+  }
+  wrap.innerHTML = html;
+}
+
+// ════════════════════════════════════════════════════════════════════
+// RENDER HELPERS
+// ════════════════════════════════════════════════════════════════════
+
+function renderTeamLogo(logo, name, size = 22) {
+  if (logo) {
+    return `<img src="${logo}" width="${size}" height="${size}"
+      style="border-radius:50%;object-fit:contain;background:#fff;padding:1px"
+      onerror="this.outerHTML='<span style=font-size:0.9rem>${name[0]}</span>'">`;
+  }
+  return `<span style="font-size:0.9rem">${name ? name[0] : '⚽'}</span>`;
+}
+
+function renderMatchRow(m) {
+  const p    = m.prediction;
+  const live = isLive(m.status);
+  const ft   = isFT(m.status);
+
+  // Time cell
+  let timeCell;
+  if (live) {
+    timeCell = `<div class="s-live">● ${m.elapsed ? m.elapsed+"'" : m.status}</div>`;
+  } else if (ft) {
+    timeCell = `<div class="s-live" style="color:var(--text3);background:var(--bg4);animation:none">FT</div>`;
+  } else {
+    timeCell = `<div class="t-col">${fmtTime(m.matchDate)}</div>
+                <div class="t-dsm">${fmtDate(m.matchDate)}</div>`;
+  }
+
+  // Score / VS cell
+  const scoreCell = (live || ft) && m.goalsHome != null
+    ? `<div class="score">${m.goalsHome}–${m.goalsAway}</div>`
+    : `<div class="vs">VS</div>`;
+
+  // No prediction yet
+  if (!p) {
+    return `<div class="mr" onclick="go('match','${m.slug}')">
+      <div>${timeCell}</div>
+      <div class="tc">
+        <div class="badge-t">${renderTeamLogo(m.homeTeamLogo, m.homeTeam)}</div>
+        <div class="tn">${m.homeTeam}</div>
+      </div>
+      <div class="score-c">${scoreCell}</div>
+      <div class="tc r">
+        <div class="tn">${m.awayTeam}</div>
+        <div class="badge-t">${renderTeamLogo(m.awayTeamLogo, m.awayTeam)}</div>
+      </div>
+      <div class="prob-c" style="color:var(--text3);font-size:0.65rem;text-align:center">
+        Generating...
+      </div>
+      <div class="conf-c"></div>
+      <div class="mr-cta">View →</div>
+    </div>`;
+  }
+
+  const hw = p.homeWinProbability;
+  const dw = p.drawProbability;
+  const aw = p.awayWinProbability;
+  const isBold = (side) => p.predictedWinner === side ? 'b' : '';
+  const ouTag = p.over25Probability >= 60
+    ? `<div class="ou-tag">O/2.5</div>` : '';
+
+  return `<div class="mr" onclick="go('match','${m.slug}')">
+    <div>${timeCell}</div>
+    <div class="tc">
+      <div class="badge-t">${renderTeamLogo(m.homeTeamLogo, m.homeTeam)}</div>
+      <div class="tn ${isBold('home')}">${m.homeTeam}</div>
+    </div>
+    <div class="score-c">${scoreCell}</div>
+    <div class="tc r">
+      <div class="tn ${isBold('away')}">${m.awayTeam}</div>
+      <div class="badge-t">${renderTeamLogo(m.awayTeamLogo, m.awayTeam)}</div>
+    </div>
+    <div class="prob-c">
+      <div class="pb">
+        <div class="ps ph" style="width:${hw*0.9}px"></div>
+        <div class="ps pd" style="width:${dw*0.9}px"></div>
+        <div class="ps pa" style="width:${aw*0.9}px"></div>
+      </div>
+      <div class="pnums">
+        <span style="color:var(--green)">${hw}%</span>
+        <span>${dw}%</span>
+        <span style="color:var(--blue)">${aw}%</span>
+      </div>
+    </div>
+    <div class="conf-c">
+      <div class="conf-v ${confClass(p.confidenceScore)}">${p.confidenceScore}%</div>
+      ${ouTag}
+    </div>
+    <div class="mr-cta">Full Prediction →</div>
+  </div>`;
+}
+
+function renderLeagueGroup(g) {
+  if (!g.matches || !g.matches.length) return '';
+  const rows = g.matches.map(renderMatchRow).join('');
+  return `<div class="lg">
+    <div class="lg-hd" onclick="this.closest('.lg').classList.toggle('closed')">
+      <span class="lg-flag">${g.flag || '⚽'}</span>
+      <div>
+        <div class="lg-name">${g.league}</div>
+        <div class="lg-sub">${g.country || ''}</div>
+      </div>
+      <div class="lg-r">
+        <span class="lg-cnt">${g.matches.length} match${g.matches.length !== 1 ? 'es' : ''}</span>
+        <span class="chev">▾</span>
+      </div>
+    </div>
+    <div class="tbl-hd">
+      <div class="th c">Time</div>
+      <div class="th">Home</div>
+      <div class="th c">Score</div>
+      <div class="th">Away</div>
+      <div class="th c">Prediction</div>
+      <div class="th c">Conf</div>
+      <div class="th c">Action</div>
+    </div>
+    <div class="lg-body">${rows}</div>
+  </div>`;
+}
+
+function renderBlogCard(b) {
+  const imgCls = { 'weekend-picks':'pl', 'daily-preview':'bl', 'analysis':'ll', 'results-review':'cl' }[b.category] || 'sa';
+  const catCls = { 'weekend-picks':'cat-wp', 'daily-preview':'cat-pr', 'analysis':'cat-an', 'results-review':'cat-re' }[b.category] || 'cat-pr';
+  const catLbl = { 'weekend-picks':'WEEKEND PICKS', 'daily-preview':'DAILY PREVIEW', 'analysis':'ANALYSIS', 'results-review':'RESULTS' }[b.category] || 'BLOG';
+  const dateStr = new Date(b.createdAt).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+  return `<div class="bc" onclick="go('blog-post','${b.slug}')">
+    <div class="bc-img ${imgCls}">⚽</div>
+    <div class="bc-body">
+      <span class="bc-cat ${catCls}">${catLbl}</span>
+      <div class="bc-title">${b.title}</div>
+      <div class="bc-excerpt">${b.excerpt || ''}</div>
+      <div class="bc-foot">
+        <span class="bc-date">📅 ${dateStr} · ${b.readingTime || 5} min</span>
+        <span class="bc-read">Read →</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════════════════════
+// PAGE: HOME
+// ════════════════════════════════════════════════════════════════════
+
+async function loadHome() {
+  const elMatches  = document.getElementById('home-matches');
+  const elBlogs    = document.getElementById('home-blogs');
+
+  if (elMatches) elMatches.innerHTML = html_spinner('Loading live fixtures...');
+  if (elBlogs)   elBlogs.innerHTML   = `<div style="grid-column:1/-1">${html_spinner('Loading blog posts...')}</div>`;
+
+  // ── Load fixtures (parallel with blogs) ─────────────────────────
+  const [matchResult, blogResult, accResult] = await Promise.allSettled([
+    apiGet(API.matches + '?days=3'),
+    apiGet(API.blogs   + '?limit=3'),
+    apiGet(API.accuracy),
+  ]);
+
+  // Fixtures
+  if (matchResult.status === 'fulfilled') {
+    const data = matchResult.value;
+    S.allGroups = data.grouped || [];
+    const total = data.total || 0;
+
+    // Update stats
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('sb-total').textContent   = total;
+
+    // Update live counter
+    const liveMatches = S.allGroups.flatMap(g => g.matches).filter(m => isLive(m.status));
+    document.getElementById('live-num').textContent = liveMatches.length;
+
+    // Populate ticker with real data (live + upcoming)
+    updateTicker(S.allGroups);
+
+    if (!S.allGroups.length) {
+      if (elMatches) elMatches.innerHTML = html_empty(
+        '📅', 'No fixtures in database yet',
+        `Your MongoDB is connected but empty. Trigger the Football API fetch:<br>
+        <a href="/.netlify/functions/fetchFixtures" target="_blank" style="color:var(--green)">
+          /.netlify/functions/fetchFixtures
+        </a>
+        <br>Or wait for the hourly cron job to run automatically.`
+      );
+    } else {
+      if (elMatches) elMatches.innerHTML = S.allGroups.slice(0, 3).map(renderLeagueGroup).join('');
+    }
+  } else {
+    if (elMatches) elMatches.innerHTML = html_error(
+      'Cannot connect to database',
+      `<b>Error:</b> ${matchResult.reason.message}<br><br>
+      <b>Fix checklist:</b><br>
+      1. Set <code>MONGODB_URI</code> in Netlify → Site configuration → Environment variables<br>
+      2. Set <code>FOOTBALL_API_KEY</code> in environment variables<br>
+      3. Redeploy after adding variables<br>
+      4. Check <a href="https://app.netlify.com" target="_blank" style="color:var(--green)">Netlify → Functions tab</a> for logs`
+    );
+  }
+
+  // Blogs
+  if (blogResult.status === 'fulfilled') {
+    S.allBlogs = blogResult.value.blogs || [];
+    if (!S.allBlogs.length) {
+      if (elBlogs) elBlogs.innerHTML = `<div style="grid-column:1/-1">${html_empty(
+        '✍️', 'No blog posts yet',
+        `Generate the first AI blog post:<br>
+        <a href="/.netlify/functions/generateBlog" target="_blank" style="color:var(--green)">
+          /.netlify/functions/generateBlog
+        </a>`
+      )}</div>`;
+    } else {
+      if (elBlogs) elBlogs.innerHTML = S.allBlogs.map(renderBlogCard).join('');
+    }
+  } else {
+    if (elBlogs) elBlogs.innerHTML = `<div style="grid-column:1/-1">${html_error('Cannot load blog posts', blogResult.reason.message)}</div>`;
+  }
+
+  // Accuracy stats (sidebar + hero)
+  if (accResult.status === 'fulfilled' && accResult.value.overall) {
+    const a = accResult.value.overall.accuracy;
+    document.getElementById('stat-acc').textContent = a + '%';
+    document.getElementById('sb-acc').textContent   = a + '%';
+  }
+}
+
+// Update live scores ticker from real MongoDB data
+function updateTicker(allGroups) {
+  const tickerEl  = document.getElementById('live-ticker');
+  const loadingEl = document.getElementById('ticker-loading');
+  const inner     = document.getElementById('ticker-inner');
+  if (!inner) return;
+
+  // Collect all matches for ticker — live first, then upcoming
+  const allMatches = allGroups.flatMap(g => g.matches);
+  const live       = allMatches.filter(m => isLive(m.status));
+  const upcoming   = allMatches.filter(m => !isLive(m.status) && !isFT(m.status)).slice(0, 10);
+  const display    = [...live, ...upcoming].slice(0, 12);
+
+  if (!display.length) {
+    if (loadingEl) loadingEl.innerHTML = 'No matches scheduled today.';
+    return;
+  }
+
+  // Build ticker items (duplicated for seamless loop)
+  const items = [...display, ...display].map(m => {
+    if (isLive(m.status)) {
+      return `<div class="ti">
+        <span class="ti-teams">${m.homeTeam} vs ${m.awayTeam}</span>
+        <span class="ti-sep">·</span>
+        <span class="ti-live">● ${m.elapsed ? m.elapsed+"'" : 'LIVE'}</span>
+        <span class="ti-sep">·</span>
+        <span class="ti-score">${m.goalsHome ?? '?'}–${m.goalsAway ?? '?'}</span>
+      </div>`;
+    }
+    return `<div class="ti">
+      <span class="ti-teams">${m.homeTeam} vs ${m.awayTeam}</span>
+      <span class="ti-sep">·</span>
+      <span class="ti-time">${fmtTime(m.matchDate)}</span>
+      <span class="ti-sep">·</span>
+      <span style="font-size:0.65rem;color:var(--text3)">${m.leagueName || ''}</span>
+    </div>`;
+  }).join('');
+
+  inner.innerHTML = items;
+  if (tickerEl)  tickerEl.style.display  = 'block';
+  if (tickerEl)  tickerEl.style.marginBottom = '1.1rem';
+  if (loadingEl) loadingEl.style.display = 'none';
+}
+
+// ════════════════════════════════════════════════════════════════════
+// PAGE: MATCHES
+// ════════════════════════════════════════════════════════════════════
+
+async function loadMatches() {
+  buildDateTabs();
+  const mc = document.getElementById('matches-container');
+  if (mc) mc.innerHTML = html_spinner('Fetching fixtures from MongoDB...');
+
+  try {
+    const data = await apiGet(API.matches + '?days=7');
+    S.allGroups = data.grouped || [];
+    const total = data.total || 0;
+
+    document.getElementById('total-count').textContent = total;
+    document.getElementById('sb-total').textContent    = total;
+
+    renderFilteredGroups();
+  } catch(e) {
+    if (mc) mc.innerHTML = html_error(
+      'Could not load fixtures',
+      `<b>Error:</b> ${e.message}<br><br>
+      <b>Steps to fix:</b><br>
+      1. Make sure <code>MONGODB_URI</code> is set in Netlify Environment Variables<br>
+      2. Make sure <code>FOOTBALL_API_KEY</code> is set<br>
+      3. Visit <a href="/.netlify/functions/fetchFixtures" target="_blank" style="color:var(--green)">
+         /.netlify/functions/fetchFixtures</a> to populate the database`
+    );
+  }
+}
+
+function renderFilteredGroups() {
+  const mc = document.getElementById('matches-container');
+  if (!mc) return;
+
+  const groups = S.filter === 'all'
+    ? S.allGroups
+    : S.allGroups.filter(g => g.league === S.filter || g.leagueName === S.filter);
+
+  if (!groups.length) {
+    mc.innerHTML = S.allGroups.length === 0
+      ? html_empty('📭', 'No fixtures in database',
+          `Visit <a href="/.netlify/functions/fetchFixtures" target="_blank" style="color:var(--green)">fetchFixtures</a> to pull data from the Football API.`)
+      : html_empty('🔍', `No fixtures for "${S.filter}"`, 'Try a different league filter or select "All".');
+    return;
+  }
+  mc.innerHTML = groups.map(renderLeagueGroup).join('');
+}
+
+function setFilter(f, el) {
+  document.querySelectorAll('.fbar .fb').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  S.filter = f;
+  renderFilteredGroups();
+}
+
+function toggleSort() {
+  const btn = document.getElementById('sort-btn');
+  if (btn) btn.textContent = 'Sort: Time ' + (btn.textContent.includes('↑') ? '↓' : '↑');
+}
+
+// ════════════════════════════════════════════════════════════════════
+// PAGE: MATCH DETAIL
+// ════════════════════════════════════════════════════════════════════
+
+async function loadMatch() {
+  const slug = S.matchSlug;
+  if (!slug) return;
+
+  const mc = document.getElementById('match-content');
+  if (mc) mc.innerHTML = html_spinner('Loading prediction from MongoDB...');
+
+  try {
+    const data = await apiGet(API.prediction + '?slug=' + slug);
+    const p    = data.prediction;
+    const f    = data.fixture || {};
+
+    if (!p) throw new Error('Prediction not found in database for: ' + slug);
+
+    // Update page title
+    document.getElementById('doc-title').textContent =
+      (p.seoTitle || `${p.homeTeam} vs ${p.awayTeam} Prediction`) + ' | SmartFootballPredictions';
+
+    const live2       = isLive(f.status || '');
+    const ft2         = isFT(f.status || '');
+    const winner      = p.predictedWinner === 'home' ? p.homeTeam
+                      : p.predictedWinner === 'away' ? p.awayTeam : 'Draw';
+    const ringOffset  = Math.round(201 * (1 - p.confidenceScore / 100));
+    const scoreNow    = (live2 || ft2) && f.goalsHome != null
+                      ? `${f.goalsHome}–${f.goalsAway}` : 'VS';
+    const liveTag     = live2
+      ? `<span style="color:var(--red);font-family:var(--font-m);font-size:0.66rem;font-weight:700;margin-left:auto">
+           ● LIVE ${f.elapsed ? f.elapsed+"'" : ''} &nbsp; ${f.goalsHome}–${f.goalsAway}
+         </span>`
+      : ft2
+      ? `<span style="color:var(--text3);font-family:var(--font-m);font-size:0.66rem;margin-left:auto">
+           FT &nbsp; ${f.goalsHome}–${f.goalsAway}
+         </span>`
+      : `<span style="color:var(--green);font-family:var(--font-m);font-size:0.66rem;margin-left:auto">
+           ${fmtDateFull(p.matchDate)} · ${fmtTime(p.matchDate)} UTC
+         </span>`;
+
+    const ouTxt = p.over25Probability >= 50
+      ? `<div class="ou-big">✓ Over 2.5 Goals — ${p.over25Probability}%</div>`
+      : `<div class="ou-big" style="background:var(--blue2);border-color:rgba(61,142,255,0.15);color:var(--blue)">
+           Under 2.5 Goals — ${100 - p.over25Probability}%
+         </div>`;
+
+    const kfHtml = (p.keyFacts || []).map(fact =>
+      `<div class="kf"><span class="kf-arr">▸</span>${fact}</div>`).join('');
+
+    const anaHtml = (p.analysis || '').includes('<p>') ? p.analysis
+      : `<p>${p.analysis || '<em style="color:var(--text3)">Analysis is being generated...</em>'}</p>`;
+
+    // Related predictions from cached groups
+    const related = S.allGroups.flatMap(g => g.matches)
+      .filter(m => m.slug !== slug && m.prediction)
+      .slice(0, 4)
+      .map(m => `<div class="rel-card" onclick="go('match','${m.slug}')">
+        <div>
+          <div class="rel-match">${m.homeTeam} vs ${m.awayTeam}</div>
+          <div class="rel-sub">${m.leagueName || p.leagueName}</div>
+        </div>
+        <div class="rel-conf">${m.prediction.confidenceScore}% →</div>
+      </div>`).join('');
+
+    const homeLogo = `<div class="team-crest">${renderTeamLogo(f.homeTeamLogo, p.homeTeam, 48)}</div>`;
+    const awayLogo = `<div class="team-crest">${renderTeamLogo(f.awayTeamLogo, p.awayTeam, 48)}</div>`;
+
+    const resolvedRow = p.isResolved ? `
+      <div class="qs-row">
+        <div class="qs-lbl">Final Result</div>
+        <div class="qs-val ${p.predictionCorrect ? 'g' : ''}">
+          ${p.predictionCorrect ? '✅ Correct' : '❌ Wrong'}
+          (${p.actualGoalsHome}–${p.actualGoalsAway})
+        </div>
+      </div>` : '';
+
+    if (mc) mc.innerHTML = `
+      <div class="breadcrumb">
+        <span class="bc-link" onclick="go('home')">Home</span>
+        <span class="bc-sep">/</span>
+        <span class="bc-link" onclick="go('matches')">Predictions</span>
+        <span class="bc-sep">/</span>
+        <span class="bc-link">${p.leagueName}</span>
+        <span class="bc-sep">/</span>
+        <span style="color:var(--text)">${p.homeTeam} vs ${p.awayTeam}</span>
+      </div>
+
+      <h1 class="match-h1">${p.homeTeam} vs ${p.awayTeam} Prediction – ${p.leagueName}</h1>
+      <p class="match-meta-desc">${p.metaDescription || ''}</p>
+
+      <div class="match-card">
+        <div class="mc-league">
+          <span>${p.leagueFlag || '⚽'}</span>
+          ${p.leagueName} · ${p.leagueCountry || ''}
+          ${liveTag}
+        </div>
+        <div class="teams-row">
+          <div class="team-blk">
+            ${homeLogo}
+            <div class="team-name-big">${p.homeTeam}</div>
+            <div class="team-role">Home</div>
+          </div>
+          <div class="vs-blk">
+            <span class="vs-big">${scoreNow}</span>
+            <div class="pred-tag">⚡ ${winner} Predicted</div>
+          </div>
+          <div class="team-blk">
+            ${awayLogo}
+            <div class="team-name-big">${p.awayTeam}</div>
+            <div class="team-role">Away</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-layout">
+        <div class="match-main">
+
+          <div class="scard">
+            <div class="scard-title"><div class="dot"></div>Win Probability (Poisson Model)</div>
+            <div class="prob-track">
+              <div class="prob-seg" style="width:${p.homeWinProbability}%;background:var(--green)">
+                ${p.homeWinProbability}%
+              </div>
+              <div class="prob-seg" style="width:${p.drawProbability}%;background:var(--amber)">
+                ${p.drawProbability}%
+              </div>
+              <div class="prob-seg" style="width:${p.awayWinProbability}%;background:var(--blue)">
+                ${p.awayWinProbability}%
+              </div>
+            </div>
+            <div class="prob-vals">
+              <div class="pv">
+                <div class="n" style="color:var(--green)">${p.homeWinProbability}%</div>
+                <div class="l">${p.homeTeam} Win</div>
+              </div>
+              <div class="pv">
+                <div class="n" style="color:var(--amber)">${p.drawProbability}%</div>
+                <div class="l">Draw</div>
+              </div>
+              <div class="pv">
+                <div class="n" style="color:var(--blue)">${p.awayWinProbability}%</div>
+                <div class="l">${p.awayTeam} Win</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini2">
+            <div class="scard">
+              <div class="scard-title"><div class="dot"></div>Expected Goals (xG)</div>
+              <div class="goals-row">
+                <div>
+                  <div class="gnum">${p.homeXG}</div>
+                  <div style="font-size:0.62rem;color:var(--text3);text-align:center">${p.homeTeam}</div>
+                </div>
+                <div class="gsep">–</div>
+                <div>
+                  <div class="gnum">${p.awayXG}</div>
+                  <div style="font-size:0.62rem;color:var(--text3);text-align:center">${p.awayTeam}</div>
+                </div>
+              </div>
+              ${ouTxt}
+            </div>
+            <div class="scard" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <div class="scard-title"><div class="dot"></div>Model Confidence</div>
+              <div class="ring-wrap">
+                <svg class="ring-svg" viewBox="0 0 82 82">
+                  <circle class="ring-trk" cx="41" cy="41" r="32"/>
+                  <circle class="ring-fill" cx="41" cy="41" r="32" style="stroke-dashoffset:${ringOffset}"/>
+                </svg>
+                <div class="ring-num">${p.confidenceScore}%</div>
+                <div class="ring-lbl">
+                  ${p.confidenceScore >= 70 ? 'High confidence' : p.confidenceScore >= 55 ? 'Medium confidence' : 'Lower confidence'}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini2">
+            <div class="scard">
+              <div class="scard-title"><div class="dot"></div>Expected Corners 🚩</div>
+              <div style="text-align:center;padding:0.75rem 0">
+                <div style="font-family:var(--font-d);font-size:2.5rem;font-weight:700;color:#fff;line-height:1">
+                  ${p.expectedCorners || '—'}
+                </div>
+                <div style="font-size:0.63rem;color:var(--text3);margin-top:0.2rem">Total Expected</div>
+              </div>
+            </div>
+            <div class="scard">
+              <div class="scard-title"><div class="dot"></div>Expected Yellow Cards 🟨</div>
+              <div style="text-align:center;padding:0.75rem 0">
+                <div style="font-family:var(--font-d);font-size:2.5rem;font-weight:700;color:#fff;line-height:1">
+                  ${p.expectedYellowCards || '—'}
+                </div>
+                <div style="font-size:0.63rem;color:var(--text3);margin-top:0.2rem">Total Expected</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-blk">
+            <div class="ai-hd">
+              <div class="ai-dot"></div>
+              <div class="ai-badge">GPT-4 ANALYSIS</div>
+              <div class="ai-model" style="margin-left:0.5rem;color:var(--text3);font-size:0.63rem">
+                Generated by OpenAI · Live from MongoDB
+              </div>
+            </div>
+            <div class="ai-body">
+              <div class="kfs">
+                ${kfHtml || `<div style="color:var(--text3);font-size:0.76rem;font-style:italic">Key facts are being generated...</div>`}
+              </div>
+              <div class="ai-text">${anaHtml}</div>
+              <div class="ai-disc">⚠️ AI-generated analysis. For entertainment only. Not betting advice. Gamble responsibly. 18+</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="match-side">
+
+          <div class="scard">
+            <div class="scard-title"><div class="dot"></div>Quick Summary</div>
+            <div class="qs-row">
+              <div class="qs-lbl">Predicted Winner</div>
+              <div class="qs-val g">${winner}</div>
+            </div>
+            <div class="qs-row">
+              <div class="qs-lbl">Expected Goals</div>
+              <div class="qs-val">${p.homeXG} – ${p.awayXG}</div>
+            </div>
+            <div class="qs-row">
+              <div class="qs-lbl">Over / Under 2.5</div>
+              <div class="qs-val ${p.over25Probability >= 50 ? 'g' : 'a'}">
+                ${p.over25Probability >= 50
+                  ? 'Over (' + p.over25Probability + '%)'
+                  : 'Under (' + (100 - p.over25Probability) + '%)'}
+              </div>
+            </div>
+            <div class="qs-row">
+              <div class="qs-lbl">Corners</div>
+              <div class="qs-val">${p.expectedCorners || '—'}</div>
+            </div>
+            <div class="qs-row">
+              <div class="qs-lbl">Yellow Cards</div>
+              <div class="qs-val">${p.expectedYellowCards || '—'}</div>
+            </div>
+            <div class="qs-row">
+              <div class="qs-lbl">Confidence</div>
+              <div class="qs-val ${confClass(p.confidenceScore)}">${p.confidenceScore}%</div>
+            </div>
+            ${resolvedRow}
+          </div>
+
+          <div class="aff-card">
+            <div class="aff-title">⚡ Compare Odds</div>
+            <div class="aff-sub">Live odds from bookmakers. 18+ · T&Cs apply.</div>
+            <a class="aff-btn" href="#" target="_blank" rel="noopener nofollow">
+              <div class="aff-name">📊 Bet365</div>
+              <div class="aff-act">Check Odds →</div>
+            </a>
+            <a class="aff-btn" href="#" target="_blank" rel="noopener nofollow">
+              <div class="aff-name">🎯 William Hill</div>
+              <div class="aff-act">Check Odds →</div>
+            </a>
+            <a class="aff-btn" href="#" target="_blank" rel="noopener nofollow">
+              <div class="aff-name">📈 Betway</div>
+              <div class="aff-act">Check Odds →</div>
+            </a>
+            <div style="font-size:0.62rem;color:var(--text3);margin-top:0.4rem">
+              Affiliate links. Not betting advice.
+            </div>
+          </div>
+
+          ${related ? `
+            <div class="scard">
+              <div class="scard-title"><div class="dot"></div>More Predictions</div>
+              <div class="rel-list">${related}</div>
+            </div>` : ''}
+
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:0.85rem">
+            <p style="font-size:0.67rem;color:var(--text3);line-height:1.55">
+              ⚠️ Statistical estimates only. Not affiliated with any football organisation.
+              Not betting advice. BeGambleAware.org
+            </p>
+          </div>
+
+        </div>
+      </div>`;
+
+  } catch(e) {
+    if (mc) mc.innerHTML = html_error(
+      'Could not load prediction',
+      `<b>Error:</b> ${e.message}<br><br>
+      This prediction may not exist yet. Predictions are generated automatically each hour.<br>
+      To generate now, visit:
+      <a href="/.netlify/functions/generatePrediction" target="_blank" style="color:var(--green)">
+        /.netlify/functions/generatePrediction
+      </a>`
+    );
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════
+// PAGE: BLOG LIST
+// ════════════════════════════════════════════════════════════════════
+
+async function loadBlog() {
+  const bc = document.getElementById('blog-container');
+  if (bc) bc.innerHTML = `<div style="grid-column:1/-1">${html_spinner()}</div>`;
+
+  try {
+    const url  = API.blogs + '?limit=12' + (S.blogCat !== 'all' ? '&category=' + S.blogCat : '');
+    const data = await apiGet(url);
+    S.allBlogs = data.blogs || [];
+
+    if (!S.allBlogs.length) {
+      if (bc) bc.innerHTML = `<div style="grid-column:1/-1">${html_empty(
+        '✍️',
+        'No blog posts yet',
+        `AI blog posts are generated daily at 07:00 UTC.<br>
+        To generate now: <a href="/.netlify/functions/generateBlog" target="_blank" style="color:var(--green)">
+          /.netlify/functions/generateBlog
+        </a>`
+      )}</div>`;
+    } else {
+      if (bc) bc.innerHTML = S.allBlogs.map(renderBlogCard).join('');
+    }
+  } catch(e) {
+    if (bc) bc.innerHTML = `<div style="grid-column:1/-1">${html_error('Could not load blog posts', e.message)}</div>`;
+  }
+}
+
+function setBlogCat(cat, el) {
+  document.querySelectorAll('[onclick^="setBlogCat"]').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  S.blogCat = cat;
+  loadBlog();
+}
+
+// ════════════════════════════════════════════════════════════════════
+// PAGE: BLOG POST
+// ════════════════════════════════════════════════════════════════════
+
+async function loadBlogPost() {
+  const slug = S.blogSlug;
+  if (!slug) return;
+
+  const bpc = document.getElementById('blog-post-content');
+  if (bpc) bpc.innerHTML = html_spinner('Loading article from MongoDB...');
+
+  try {
+    const data = await apiGet(API.blogs + '?slug=' + slug);
+    const b    = data.blog;
+    if (!b) throw new Error('Blog post not found');
+
+    document.getElementById('doc-title').textContent =
+      (b.seoTitle || b.title) + ' | SmartFootballPredictions';
+
+    const catCls = { 'weekend-picks':'cat-wp', 'daily-preview':'cat-pr', 'analysis':'cat-an', 'results-review':'cat-re' }[b.category] || 'cat-pr';
+    const catLbl = { 'weekend-picks':'WEEKEND PICKS', 'daily-preview':'DAILY PREVIEW', 'analysis':'ANALYSIS', 'results-review':'RESULTS' }[b.category] || 'BLOG';
+    const dateStr = new Date(b.createdAt).toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+    if (bpc) bpc.innerHTML = `
+      <div class="breadcrumb">
+        <span class="bc-link" onclick="go('home')">Home</span>
+        <span class="bc-sep">/</span>
+        <span class="bc-link" onclick="go('blog')">Blog</span>
+        <span class="bc-sep">/</span>
+        <span style="color:var(--text)">${b.title.slice(0,50)}${b.title.length > 50 ? '...' : ''}</span>
+      </div>
+      <span class="bs-cat ${catCls}">${catLbl}</span>
+      <h1 class="bs-h1">${b.title}</h1>
+      <div class="bs-meta">
+        <span>🤖 GPT-4 Generated</span>
+        <span>📅 ${dateStr}</span>
+        <span>⏱ ${b.readingTime || 5} min read</span>
+      </div>
+      <div class="bs-body">${b.content}</div>`;
+
+  } catch(e) {
+    if (bpc) bpc.innerHTML = html_error('Could not load article', e.message);
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════
+// PAGE: ACCURACY
+// ════════════════════════════════════════════════════════════════════
+
+async function loadAccuracy() {
+  const accTable = document.getElementById('acc-table');
+  if (accTable) accTable.innerHTML = html_spinner();
+
+  try {
+    const data    = await apiGet(API.accuracy);
+    const overall = data.overall  || {};
+    const leagues = data.byLeague || [];
+
+    // Hero stats
+    document.getElementById('acc-overall').textContent = (overall.accuracy || 0) + '%';
+    document.getElementById('acc-correct').textContent = overall.correct  || 0;
+    document.getElementById('acc-total').textContent   = overall.total    || 0;
+
+    const best = leagues.reduce((a, l) => l.accuracy > a.accuracy ? l : a, { league: '—', accuracy: 0 });
+    document.getElementById('acc-best').textContent = best.accuracy ? best.accuracy + '%' : '—';
+
+    const flagMap = {
+      'Champions League':'🇪🇺','Premier League':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','La Liga':'🇪🇸',
+      'Bundesliga':'🇩🇪','Serie A':'🇮🇹','Ligue 1':'🇫🇷','Primeira Liga':'🇵🇹',
+      'Brasileirão A':'🇧🇷','Brasileirão B':'🇧🇷','Championship':'🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+      'Eredivisie':'🇳🇱','2. Bundesliga':'🇩🇪',
+    };
+
+    if (!leagues.length) {
+      if (accTable) accTable.innerHTML = html_empty(
+        '📊', 'No accuracy data yet',
+        'Accuracy data appears after matches finish and predictions are resolved automatically.'
+      );
+    } else {
+      if (accTable) accTable.innerHTML = leagues.map(l => `
+        <div class="lt-row">
+          <div class="lt-lg">
+            <span>${flagMap[l.league] || '⚽'}</span>
+            ${l.league}
+          </div>
+          <div class="lt-n">${l.total}</div>
+          <div class="lt-n">${l.correct}</div>
+          <div class="lt-bar-wrap">
+            <div class="lt-bar">
+              <div class="lt-fill" style="width:${l.accuracy}%"></div>
+            </div>
+          </div>
+          <div class="lt-acc">${l.accuracy}%</div>
+        </div>`).join('');
+    }
+  } catch(e) {
+    if (accTable) accTable.innerHTML = html_error('Could not load accuracy data', e.message);
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════
+// BOOT — load home on page ready
+// ════════════════════════════════════════════════════════════════════
+loadHome();
+</script>
+</body>
+</html>
